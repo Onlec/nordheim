@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordheim — Saga der Jarls</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <span class="brand-rune">ᚾ</span>
+    <div>
+      <h1>NORDHEIM</h1>
+      <span class="subtitle">Saga der Jarls</span>
+    </div>
+  </div>
+  <div id="playerbox">
+    <div id="hp-wrap">
+      <span id="hp-label">Leven</span>
+      <div class="bar hp"><div id="hp-fill"></div><span id="hp-text"></span></div>
+    </div>
+    <div id="total-level"></div>
+  </div>
+  <div id="statusbox">
+    <span id="action-status">Klik op een bron om te beginnen.</span>
+  </div>
+  <div id="topbtns">
+    <button id="btn-save">Bewaar</button>
+    <button id="btn-reset" class="danger">Herstart</button>
+  </div>
+</header>
+
+<main>
+  <aside id="skills-panel">
+    <h2>Runen van kundigheden</h2>
+    <div id="skills-list"></div>
+  </aside>
+
+  <section id="world-panel">
+    <div id="combat-panel" class="hidden">
+      <div class="combat-head">
+        <span id="combat-enemy"></span>
+        <button id="btn-flee">Vluchten</button>
+      </div>
+      <div class="combat-bars">
+        <div class="duel">
+          <div class="fighter"><span>Jij</span><div class="bar hp small"><div id="c-hp-fill"></div><span id="c-hp-text"></span></div></div>
+          <span class="vs">ᛏ ᚱ ᛏ</span>
+          <div class="fighter"><span id="c-enemy-name"></span><div class="bar enemy small"><div id="c-ehp-fill"></div><span id="c-ehp-text"></span></div></div>
+        </div>
+      </div>
+      <div class="combat-actions">
+        <button id="btn-spell-storm">ᛊ Stormaanval <small>(stormrune)</small></button>
+        <button id="btn-spell-hel">ᚺ Helerune</button>
+        <label class="stealth-toggle"><input type="checkbox" id="chk-stealth"> Sluipaanval (eerste klap ×2,5)</label>
+      </div>
+      <div id="combat-log"></div>
+    </div>
+
+    <div id="map-panel">
+      <h2>Nordheim</h2>
+      <div id="map"></div>
+      <div id="map-legend">
+        <span>🌲 bos</span><span>⛰️ gebergte</span><span>🌊 zee</span><span>🏖️ strand</span><span>🌾 vlakte</span><span>🪵 moeras</span><span>🏠 dorp</span>
+      </div>
+    </div>
+
+    <div id="log-panel">
+      <h2>Saga-boek</h2>
+      <div id="log"></div>
+    </div>
+  </section>
+
+  <aside id="side-panel">
+    <nav id="tabs">
+      <button data-tab="inv" class="active">Beurs</button>
+      <button data-tab="craft">Ambacht</button>
+      <button data-tab="gear">Uitrusting</button>
+      <button data-tab="ship">Drakkar</button>
+    </nav>
+    <div id="tab-inv" class="tab-page">
+      <p class="hint">Klik op eten om te eten, op wapens/schilden om te dragen.</p>
+      <div id="inventory"></div>
+    </div>
+    <div id="tab-craft" class="tab-page hidden">
+      <select id="craft-filter"></select>
+      <div id="recipes"></div>
+    </div>
+    <div id="tab-gear" class="tab-page hidden">
+      <div id="gear-slots"></div>
+    </div>
+    <div id="tab-ship" class="tab-page hidden">
+      <div id="ship-status"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
